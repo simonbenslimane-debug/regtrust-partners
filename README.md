@@ -6,4 +6,4 @@ Site vitrine statique (HTML/CSS, sans build), publié avec GitHub Pages.
 - `style.css` : mise en page et couleurs (bleu nuit #0F2233, or #9B7948).
 - `assets/` : logo, favicon, image de partage.
 
-Adresse e-mail de contact : renseigner `CONTACT_EMAIL` en bas de `index.html`.
+Formulaire de contact : renseigner la clé Web3Forms `WEB3FORMS_KEY` en bas de `index.html`.

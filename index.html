@@ -22,6 +22,7 @@
       <a href="#services" class="i18n" data-en="Services">Services</a>
       <a href="#formules" class="i18n" data-en="Engagements">Formules</a>
       <a href="#marches" class="i18n" data-en="Markets">Marchés</a>
+      <a href="#equipe" class="i18n" data-en="Team">Équipe</a>
       <a href="#contact" class="i18n btn btn-small" data-en="Contact us">Nous contacter</a>
       <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
     </nav>
@@ -109,14 +110,47 @@
   </div>
 </section>
 
+<section id="equipe">
+  <div class="wrap">
+    <h2 class="i18n" data-en="Our team">Notre équipe</h2>
+    <div class="person">
+      <img src="assets/stephanie-leroux.jpg" alt="Stéphanie Leroux" width="240" height="240" loading="lazy">
+      <div>
+        <h3>Stéphanie Leroux</h3>
+        <p class="role i18n" data-en="Founder &amp; CEO · Former Medtronic and Johnson &amp; Johnson">Fondatrice &amp; Directrice Générale · Ex-Medtronic et Johnson &amp; Johnson</p>
+        <p class="i18n" data-en="After 15 years at global medical device leaders, Stéphanie founded RegTrust Partners to give start-ups and SMEs access to senior regulatory expertise, without building a full in-house team.">Après 15 ans au cœur des leaders mondiaux du dispositif médical, Stéphanie a fondé RegTrust Partners pour donner aux start-ups et PME un accès à une expertise réglementaire senior, sans recruter une équipe complète en interne.</p>
+        <ul class="cv">
+          <li class="i18n" data-en="&lt;strong&gt;Johnson &amp;amp; Johnson MedTech&lt;/strong&gt;, Regulatory Affairs Director EMEA (2017–2023): led the MDR transition for class IIb and III surgical devices, managed a team of 25 and notified body relations."><strong>Johnson &amp; Johnson MedTech</strong>, Directrice Affaires Réglementaires Europe (2017–2023) : pilotage de la transition MDR pour des dispositifs chirurgicaux de classes IIb et III, équipe de 25 personnes, relations avec les organismes notifiés.</li>
+          <li class="i18n" data-en="&lt;strong&gt;Medtronic&lt;/strong&gt;, Senior Regulatory Affairs Manager (2009–2017): FDA (PMA, 510(k)) and CE marking for cardiovascular therapies, market access strategy from R&amp;amp;D onwards."><strong>Medtronic</strong>, Senior Regulatory Affairs Manager (2009–2017) : enregistrements FDA (PMA, 510(k)) et marquage CE en thérapies cardiovasculaires, stratégies d’accès au marché dès la R&amp;D.</li>
+          <li class="i18n" data-en="Master’s degree in Health Engineering, Medical Devices &amp;amp; Regulatory Affairs, Université Claude Bernard Lyon 1. Based in Lyon.">Master 2 Ingénierie pour la Santé, Dispositifs Médicaux &amp; Affaires Réglementaires, Université Claude Bernard Lyon 1. Basée à Lyon.</li>
+        </ul>
+        <a class="li i18n" href="https://www.linkedin.com/in/st%C3%A9phanie-leroux-758bb7456/" target="_blank" rel="noopener" data-en="LinkedIn profile">Profil LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <h2 class="i18n" data-en="Let’s talk about your project">Parlons de votre projet</h2>
     <p class="lead i18n" data-en="Book a free, no-obligation 30-minute discovery call to review your regulatory project.">Réservez un échange découverte de 30 minutes, gratuit et sans engagement, pour faire le point sur votre projet réglementaire.</p>
-    <div class="cta-row">
-      <a id="cta-mail" class="btn btn-gold i18n" hidden data-en="Email us">Nous écrire</a>
-      <a class="btn btn-gold i18n" href="https://www.linkedin.com/company/regtrust-partners" target="_blank" rel="noopener" data-en="Message us on LinkedIn">Nous écrire sur LinkedIn</a>
-    </div>
+    <form id="contact-form" class="form" novalidate>
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="Nouvelle demande depuis le site RegTrust Partners">
+      <input type="hidden" name="from_name" value="Site RegTrust Partners">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <div class="row2">
+        <label><span class="i18n" data-en="Name *">Nom *</span><input name="name" required autocomplete="name"></label>
+        <label><span class="i18n" data-en="Company">Entreprise</span><input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label><span class="i18n" data-en="Email *">E-mail *</span><input type="email" name="email" required autocomplete="email"></label>
+        <label><span class="i18n" data-en="Phone">Téléphone</span><input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <label><span class="i18n" data-en="Your project *">Votre projet *</span><textarea name="message" rows="5" required></textarea></label>
+      <button type="submit" class="btn btn-gold i18n" data-en="Request my discovery call">Demander mon échange découverte</button>
+      <p id="form-status" class="status" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -128,13 +162,29 @@
 </footer>
 
 <script>
-  // Adresse e-mail de contact : la renseigner ici pour afficher le bouton « Nous écrire ».
-  var CONTACT_EMAIL = "";
-  if (CONTACT_EMAIL) {
-    var m = document.getElementById("cta-mail");
-    m.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Échange découverte RegTrust Partners");
-    m.hidden = false;
-  }
+  // Clé Web3Forms (https://web3forms.com) : les demandes du formulaire arrivent par e-mail, sans que l'adresse soit visible.
+  var WEB3FORMS_KEY = "";
+  var form = document.getElementById("contact-form");
+  form.access_key.value = WEB3FORMS_KEY;
+  var statusEl = document.getElementById("form-status");
+  function t(fr, en) { return document.documentElement.lang === "en" ? en : fr; }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!WEB3FORMS_KEY) { statusEl.textContent = t("Le formulaire sera actif très prochainement.", "The form will be active very soon."); return; }
+    var btn = form.querySelector("button"); btn.disabled = true;
+    statusEl.textContent = t("Envoi en cours…", "Sending…");
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.success) { form.reset(); form.access_key.value = WEB3FORMS_KEY; statusEl.textContent = t("Merci ! Votre demande a bien été envoyée. Nous revenons vers vous sous 48 h ouvrées.", "Thank you! Your request has been sent. We will get back to you within 2 business days."); }
+      else { statusEl.textContent = t("L’envoi a échoué. Merci de réessayer.", "Sending failed. Please try again."); }
+    }).catch(function () {
+      statusEl.textContent = t("L’envoi a échoué. Merci de réessayer.", "Sending failed. Please try again.");
+    }).finally(function () { btn.disabled = false; });
+  });
   document.getElementById("y").textContent = new Date().getFullYear();
 
   var els = document.querySelectorAll(".i18n");
